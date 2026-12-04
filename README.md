@@ -6,6 +6,7 @@ This repository contains the code for the paper
 > Hanzhang Ma\*, Qianjun Zheng\*, Bohua Zou, Debayan Roy, Sudeep Kanav, Binqi Sun, Lin Wang, Yutao Liu.
 > (\* equal contribution)
 > Design, Automation and Test in Europe Conference (DATE), 2027.
+> Preprint: [arXiv:2612.05714](https://arxiv.org/abs/2612.05714)
 
 It is a fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) (upstream README:
 [README-llama.cpp.md](README-llama.cpp.md)) that adds
@@ -45,7 +46,7 @@ All commands run on the board, from the repository root, unless noted otherwise.
 ### 1. Get the code and the Rockchip runtime
 
 ```bash
-git clone <this repository> llama.cpp-rknn && cd llama.cpp-rknn
+git clone https://github.com/Mhrooz/llama.cpp-rknn-date27.git llama.cpp-rknn && cd llama.cpp-rknn
 date27/fetch_rknn_sdk.sh
 ```
 
@@ -179,6 +180,7 @@ The Rockchip runtime fetched by `date27/fetch_rknn_sdk.sh` is subject to Rockchi
   title     = {Optimizing {LLM} Inference on Heterogeneous Edge {SoCs} with Operator-Level Controls},
   author    = {Ma, Hanzhang and Zheng, Qianjun and Zou, Bohua and Roy, Debayan and Kanav, Sudeep and Sun, Binqi and Wang, Lin and Liu, Yutao},
   booktitle = {Design, Automation and Test in Europe Conference (DATE)},
-  year      = {2027}
+  year      = {2027},
+  note      = {arXiv:2612.05714}
 }
 ```
