@@ -3,7 +3,8 @@
 This repository contains the code for the paper
 
 > **Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls**
-> Hanzhang Ma, Qianjun Zheng, Bohua Zou, Debayan Roy, Sudeep Kanav, Binqi Sun, Lin Wang, Yutao Liu.
+> Hanzhang Ma\*, Qianjun Zheng\*, Bohua Zou, Debayan Roy, Sudeep Kanav, Binqi Sun, Lin Wang, Yutao Liu.
+> (\* equal contribution)
 > Design, Automation and Test in Europe Conference (DATE), 2027.
 
 It is a fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) (upstream README:
