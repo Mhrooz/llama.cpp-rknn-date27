@@ -1,0 +1,847 @@
+{
+  "npu_prefill": true,
+  "npu_decode": true,
+  "offload_nodes": [],
+  "_offload_nodes_comment": "kept empty; controlled by loaded_nodes",
+  "loaded_nodes": [],
+  "ac_layout_perf_nodes": [],
+  "prefill_offload_nodes": [
+    "ffn_up-0",
+    "ffn_gate-0",
+    "ffn_up-1",
+    "ffn_gate-1",
+    "ffn_up-2",
+    "ffn_gate-2",
+    "ffn_up-3",
+    "ffn_gate-3",
+    "ffn_up-4",
+    "ffn_gate-4",
+    "ffn_up-5",
+    "ffn_gate-5",
+    "ffn_up-6",
+    "ffn_gate-6",
+    "ffn_up-7",
+    "ffn_gate-7",
+    "ffn_up-8",
+    "ffn_gate-8",
+    "ffn_up-9",
+    "ffn_gate-9",
+    "ffn_up-10",
+    "ffn_gate-10",
+    "ffn_up-11",
+    "ffn_gate-11",
+    "ffn_up-12",
+    "ffn_gate-12",
+    "ffn_up-13",
+    "ffn_gate-13",
+    "ffn_up-14",
+    "ffn_gate-14",
+    "ffn_up-15",
+    "ffn_gate-15",
+    "ffn_up-16",
+    "ffn_gate-16",
+    "ffn_up-17",
+    "ffn_gate-17",
+    "ffn_up-18",
+    "ffn_gate-18",
+    "ffn_up-19",
+    "ffn_gate-19",
+    "ffn_up-20",
+    "ffn_gate-20",
+    "ffn_up-21",
+    "ffn_gate-21",
+    "ffn_up-22",
+    "ffn_gate-22",
+    "ffn_up-23",
+    "ffn_gate-23",
+    "ffn_up-24",
+    "ffn_gate-24",
+    "ffn_up-25",
+    "ffn_gate-25",
+    "ffn_up-26",
+    "ffn_gate-26",
+    "node_3",
+    "node_28",
+    "node_40",
+    "node_65",
+    "node_77",
+    "node_102",
+    "node_114",
+    "node_139",
+    "node_151",
+    "node_176",
+    "node_188",
+    "node_213",
+    "node_225",
+    "node_250",
+    "node_262",
+    "node_287",
+    "node_299",
+    "node_324",
+    "node_336",
+    "node_361",
+    "node_373",
+    "node_398",
+    "node_410",
+    "node_435",
+    "node_447",
+    "node_472",
+    "node_484",
+    "node_509",
+    "node_521",
+    "node_546",
+    "node_558",
+    "node_583",
+    "node_595",
+    "node_620",
+    "node_632",
+    "node_657",
+    "node_669",
+    "node_694",
+    "node_706",
+    "node_731",
+    "node_743",
+    "node_768",
+    "node_780",
+    "node_805",
+    "node_817",
+    "node_842",
+    "node_854",
+    "node_879",
+    "node_891",
+    "node_916",
+    "node_928",
+    "node_953",
+    "node_965",
+    "node_990",
+    "node_1002",
+    "node_1028",
+    "node_7",
+    "node_11",
+    "node_44",
+    "node_48",
+    "node_81",
+    "node_85",
+    "node_118",
+    "node_122",
+    "node_155",
+    "node_159",
+    "node_192",
+    "node_196",
+    "node_229",
+    "node_233",
+    "node_266",
+    "node_270",
+    "node_303",
+    "node_307",
+    "node_340",
+    "node_344",
+    "node_377",
+    "node_381",
+    "node_414",
+    "node_418",
+    "node_451",
+    "node_455",
+    "node_488",
+    "node_492",
+    "node_525",
+    "node_529",
+    "node_562",
+    "node_566",
+    "node_599",
+    "node_603",
+    "node_636",
+    "node_640",
+    "node_673",
+    "node_677",
+    "node_710",
+    "node_714",
+    "node_747",
+    "node_751",
+    "node_784",
+    "node_788",
+    "node_821",
+    "node_825",
+    "node_858",
+    "node_862",
+    "node_895",
+    "node_899",
+    "node_932",
+    "node_936",
+    "node_969",
+    "node_973",
+    "node_1006",
+    "node_1010"
+  ],
+  "npu_core_mask": 7,
+  "_npu_core_mask_comment": "7=all3 cores",
+  "op_npu_cores": [
+    {
+      "pattern": "^ffn_up\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_3$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_28$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_40$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_65$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_77$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_102$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_114$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_139$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_151$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_176$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_188$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_213$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_225$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_250$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_262$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_287$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_299$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_324$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_336$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_361$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_373$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_398$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_410$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_435$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_447$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_472$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_484$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_509$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_521$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_546$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_558$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_583$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_595$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_620$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_632$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_657$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_669$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_694$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_706$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_731$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_743$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_768$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_780$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_805$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_817$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_842$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_854$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_879$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_891$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_916$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_928$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_953$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_965$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_990$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_1002$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_1028$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_7$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_11$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_44$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_48$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_81$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_85$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_118$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_122$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_155$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_159$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_192$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_196$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_229$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_233$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_266$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_270$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_303$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_307$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_340$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_344$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_377$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_381$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_414$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_418$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_451$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_455$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_488$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_492$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_525$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_529$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_562$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_566$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_599$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_603$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_636$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_640$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_673$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_677$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_710$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_714$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_747$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_751$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_784$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_788$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_821$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_825$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_858$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_862$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_895$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_899$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_932$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_936$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_969$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_973$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_1006$",
+      "core_mask": 3
+    },
+    {
+      "pattern": "^node_1010$",
+      "core_mask": 3
+    }
+  ],
+  "omp_threads": 4,
+  "regex": true,
+  "ac_layout_perf_nodes_prefill": []
+}

@@ -1,126 +1,183 @@
-# llama.cpp
+# Operator-level CPU/NPU placement for LLM inference on Rockchip SoCs
 
-![llama](https://raw.githubusercontent.com/ggml-org/llama.brand/refs/heads/master/cover/llama-cpp/cover-llama-cpp-dark.svg)
+This repository contains the code for the paper
 
-<div align="center">
+> **Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls**
+> Hanzhang Ma, Qianjun Zheng, Bohua Zou, Debayan Roy, Sudeep Kanav, Binqi Sun, Lin Wang, Yutao Liu.
+> Design, Automation and Test in Europe Conference (DATE), 2027.
 
-<b>LLM inference in C/C++</b>
+It is a fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) (upstream README:
+[README-llama.cpp.md](README-llama.cpp.md)) that adds
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Release](https://img.shields.io/github/v/release/ggml-org/llama.cpp?filter=v*&color=brightgreen)](https://github.com/ggml-org/llama.cpp/releases?q=tag:v0)
-[![Nightly](https://img.shields.io/github/v/release/ggml-org/llama.cpp?label=nightly&filter=b*&color=orange)](https://github.com/ggml-org/llama.cpp/releases?q=b)
-[![Server](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/server.yml?label=Server)](https://github.com/ggml-org/llama.cpp/actions/workflows/server.yml)
-[![Docker](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/docker.yml?label=Docker)](https://github.com/ggml-org/llama.cpp/actions/workflows/docker.yml)
-[![Winget](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/winget.yml?label=Winget)](https://github.com/ggml-org/llama.cpp/actions/workflows/winget.yml)
+- a **Rockchip NPU (RKNN) backend** for `ggml` with per-operator control over the execution
+  backend, the NPU cores, and the activation layout of every matrix multiplication (MM);
+- the **Stage-1 profiler** that measures each unique MM geometry on the CPU and on the NPU;
+- the **Stage-2 solvers** (exact ILP-equivalent search and a knapsack dynamic program) that select
+  which MMs to offload under the NPU memory budget;
+- the measurement harness, the Stage-1 data, and the offload plans used in the paper.
 
-[ggml](https://github.com/ggml-org/ggml) / [ops](https://github.com/ggml-org/llama.cpp/blob/master/docs/ops.md) / [maintainer PRs](https://github.com/ggml-org/llama.cpp/issues?q=is%3Apr%20is%3Aopen%20draft%3AFalse%20(author%3Argerganov%20OR%20author%3AKitaitiMakoto%20OR%20author%3Adanbev%20OR%20author%3Aaldehir%20OR%20author%3Amax-krasnyansky%20OR%20author%3ACISC%20OR%20author%3Aggerganov%20OR%20author%3Aam17an%20OR%20author%3Ajhen0409%20OR%20author%3Abartowski1182%20OR%20author%3Anikwen%20OR%20author%3Ahipudding%20OR%20author%3Aravi9%20OR%20author%3AServeurpersoCom%20OR%20author%3Apwilkin%20OR%20author%3Areeselevine%20OR%20author%3Angxson%20OR%20author%3Ajeffbolznv%20OR%20author%3Amarty1885%20OR%20author%3A0cc4m%20OR%20author%3ATitaniumtown%20OR%20author%3Aangt%20OR%20author%3AIMbackK%20OR%20author%3Aarthw%20OR%20author%3AJohannesGaessler%20OR%20author%3AORippler%20OR%20author%3Aruixiang63%20OR%20author%3Axctan%20OR%20author%3Aallozaur%20OR%20author%3Ayomaytk%20OR%20author%3Aaendk%20OR%20author%3Awine99%20OR%20author%3Agaugarg-nv%20OR%20author%3Ataronaeo%20OR%20author%3Aforforever73%20OR%20author%3Alhez%20OR%20author%3Anetrunnereve%20OR%20author%3Afairydreaming)%20sort%3Aupdated-desc) / [dev stats](https://github.com/ggml-org/llama.cpp-dev) / [lib llama API](https://github.com/ggml-org/llama.cpp/issues/9289) / [llama-server REST API](https://github.com/ggml-org/llama.cpp/issues/9291)
+Everything specific to the paper lives in [`date27/`](date27/README.md).
 
-</div>
+## Where the code is
 
-## Quick start
+| Component | Location |
+|---|---|
+| RKNN backend | `ggml/src/ggml-rknn/ggml-rknn.cpp`, `ggml/include/ggml-rknn.h` |
+| Prefill/decode phase and warm-up hooks | `src/llama-context.cpp`, `common/common.cpp` |
+| Stage-1 MM microbenchmark | `examples/rknn-matmul/date27-mm-bench.cpp`, `date27/scripts/stage1/` |
+| Stage-2 solvers | `date27/scripts/stage2/solve_stage2.py` |
+| Throughput harness | `date27/scripts/harness/` |
+| Offload plans used in the paper | `date27/data/configs/budget3950/` |
 
-A few options to get `llama.cpp` installed on your machine:
+## Requirements
 
-- Visit https://llama.app and follow the instructions
-- Run with Docker - see our [Docker documentation](docs/docker.md)
-- Download pre-built binaries from the [releases page](https://github.com/ggml-org/llama.cpp/releases)
-- Build from source by cloning this repository - check out [our build guide](docs/build.md)
+- A Rockchip RK3588/RK3588S board with the 3-core NPU. The paper uses an Orange Pi 5 Pro
+  (16 GB RAM) running Ubuntu 22.04, Linux 6.1.43-rockchip-rk3588, RKNPU driver v0.9.8 and
+  `librknnrt` v2.3.0.
+- CMake >= 3.22, GCC 11 or 13, OpenMP. The backend is built natively on the board.
+- Python >= 3.10 for the solver and the harness (standard library only).
 
-Once installed:
+## How to use
 
-```sh
-# Download and run a model directly from Hugging Face
-llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF
+All commands run on the board, from the repository root, unless noted otherwise.
 
-# Launch OpenAI-compatible API server
-llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
+### 1. Get the code and the Rockchip runtime
+
+```bash
+git clone <this repository> llama.cpp-rknn && cd llama.cpp-rknn
+date27/fetch_rknn_sdk.sh
 ```
 
-<table align="center">
-    <tr>
-        <td align="center" width=50%>
-            <img width="1310" height="888" alt="VLM session with `llama cli`" src="https://github.com/user-attachments/assets/88726b48-1713-48aa-a525-95a02e78afc4" />
-            <i>VLM session with <b>llama cli</b></i>
-        </td>
-        <td align="center">
-            <img width="1392" height="958" alt="Built-in web UI against `llama serve` running Qwen 3.6" src="https://github.com/user-attachments/assets/b402f972-2e32-4def-8771-8d849f08cf2e" />
-            <i>Built-in web UI against <b>llama serve</b></i>
-        </td>
-    </tr>
-<table>
+The Rockchip headers and `librknnrt.so` are not redistributed here. The script downloads
+release v2.3.0 from Rockchip's public `rknn-toolkit2` repository and verifies the checksums.
+CMake stops with a clear message if this step was skipped.
 
-## Description
+### 2. Build
 
-The main goal of `llama.cpp` is to enable LLM (and VLM) inference with minimal setup and state-of-the-art performance on
-a wide range of hardware - locally and in the cloud.
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+      -DGGML_RKNN=ON -DGGML_OPENMP=ON -DGGML_NATIVE=ON -DLLAMA_BUILD_EXAMPLES=ON
+cmake --build build --target llama-completion date27-mm-bench -j"$(nproc)"
+```
 
-- Plain C/C++ implementation without any dependencies
-- Apple silicon is a first-class citizen - optimized via ARM NEON, Accelerate and Metal frameworks
-- AVX, AVX2, AVX512 and AMX support for x86 architectures
-- RVV, ZVFH, ZFH, ZICBOP and ZIHINTPAUSE support for RISC-V architectures
-- 1.5-bit, 2-bit, 3-bit, 4-bit, 5-bit, 6-bit, and 8-bit integer quantization for faster inference and reduced memory use
-- Custom CUDA kernels for running LLMs on NVIDIA GPUs (support for AMD GPUs via HIP and Moore Threads GPUs via MUSA)
-- Vulkan and SYCL backend support
-- CPU+GPU hybrid inference to partially accelerate models larger than the total VRAM capacity
+`llama-completion` runs a model; `date27-mm-bench` is the Stage-1 microbenchmark.
 
-The `llama.cpp` project is build on top of the [ggml](https://github.com/ggml-org/ggml) library.
+### 3. Get a model
 
-## Supported backends
+Models are not redistributed. Convert a Hugging Face checkpoint to GGUF in the two formats
+the backend supports, F16 and Q8_0:
 
-| Backend | Target devices |
-| --- | --- |
-| [BLAS](docs/build.md#blas-build) | All |
-| [BLIS](docs/backend/BLIS.md) | All |
-| [CANN](docs/build.md#cann) | Ascend NPU |
-| [CUDA](docs/build.md#cuda) | Nvidia GPU |
-| [HIP](docs/build.md#hip) | AMD GPU |
-| [Hexagon](docs/backend/snapdragon/README.md) | Snapdragon |
-| [IBM zDNN](docs/backend/zDNN.md) | IBM Z & LinuxONE |
-| [MUSA](docs/build.md#musa) | Moore Threads GPU |
-| [Metal](docs/build.md#metal-build) | Apple Silicon |
-| [OpenCL](docs/backend/OPENCL.md) | Adreno GPU |
-| [OpenVINO [In Progress]](docs/backend/OPENVINO.md) | Intel CPUs, GPUs, and NPUs |
-| [RPC](https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc) | All |
-| [SYCL](docs/backend/SYCL.md) | Intel GPU |
-| [VirtGPU](docs/backend/VirtGPU.md) | VirtGPU APIR |
-| [Vulkan](docs/build.md#vulkan) | GPU |
-| [WebGPU](docs/build.md#webgpu) | All |
-| [ZenDNN](docs/build.md#zendnn) | AMD CPU |
+```bash
+python3 convert_hf_to_gguf.py /path/to/Llama-3.2-1B-Instruct --outtype f16  --outfile models/Llama-3.2-1B-Instruct__f16.gguf
+python3 convert_hf_to_gguf.py /path/to/Llama-3.2-1B-Instruct --outtype q8_0 --outfile models/Llama-3.2-1B-Instruct__q8_0.gguf
+```
 
-## Documentation
+The `<model>__<quant>.gguf` naming matches the shipped offload plans and the scripts.
 
-#### Tools
+### 4. Prepare the board
 
-- [cli](tools/cli/README.md)
-- [completion](tools/completion/README.md)
-- [server](tools/server/README.md)
-- [GBNF grammars](grammars/README.md)
+```bash
+ulimit -n 100000                                   # the backend opens one fd per NPU tensor
+echo performance | sudo tee /sys/devices/system/cpu/cpufreq/policy*/scaling_governor
+```
 
-#### Development
+Make sure no other process is using the NPU: all processes share its 4 GiB address region.
 
-- [How to build](docs/build.md)
-- [Running on Docker](docs/docker.md)
-- [Build on Android](docs/android.md)
-- [Multi-GPU usage](docs/multi-gpu.md)
-- [Performance troubleshooting](docs/development/token_generation_performance_tips.md)
-- [GGML tips & tricks](https://github.com/ggml-org/llama.cpp/wiki/GGML-Tips-&-Tricks)
-- [XCFramework](docs/xcframework.md)
-- [Completions](docs/completions.md)
-- [Models](docs/models.md)
-- [Release process](docs/release.md)
+### 5. Choose where the matrix multiplications run
 
-## Contributing
+The backend reads one JSON file at start-up, `scripts/rknn-config.json` in the source tree
+(the path is fixed at build time, see `CONFIG_DIR` in `build/model_related_config.h`). To
+change the placement, replace that file and start the program again.
 
-- Contributors can open PRs
-- Collaborators will be invited based on contributions
-- Maintainers can push to branches in the `llama.cpp` repo and merge PRs into the `master` branch
-- Any help with managing issues, PRs and projects is very appreciated!
-- Read the [CONTRIBUTING.md](CONTRIBUTING.md) for more information
+**Shape-aware plan from the paper.** Plans are per model, quantization and phase:
 
-## Acknowledgements
+```bash
+# optimised for prefill
+cp date27/data/configs/budget3950/knapsack/Llama-3.2-1B-Instruct__q8_0__prefill100__prefill_primary.json scripts/rknn-config.json
+# optimised for decode
+cp date27/data/configs/budget3950/knapsack/Llama-3.2-1B-Instruct__q8_0__prefill100__decode_primary.json  scripts/rknn-config.json
+```
 
-- [yhirose/cpp-httplib](https://github.com/yhirose/cpp-httplib) - Single-header HTTP server, used by `llama-server` - MIT license
-- [nothings/stb](https://github.com/nothings/stb) - Single-header image format decoder, used by multimodal subsystem - Public domain
-- [nlohmann/json](https://github.com/nlohmann/json) - Single-header JSON library, used by various tools/examples - MIT License
-- [mackron/miniaudio](https://github.com/mackron/miniaudio) - Single-header audio format decoder, used by multimodal subsystem - Public domain
-- [sheredom/subprocess.h](https://github.com/sheredom/subprocess.h) - Single-header process launching solution for C and C++ - Public domain
+**CPU only.** Use the template, which offloads nothing:
+
+```bash
+cp date27/data/rknn-config-base.json scripts/rknn-config.json
+```
+
+**Shape-unaware offloading (the FCFS baseline).** Offload every MM in graph order until the
+memory budget is reached. Add these fields to a copy of the template; for decode use
+`"offload_nodes": [".*"]` instead of `"prefill_offload_nodes"`:
+
+```json
+{
+    "regex": true,
+    "prefill_offload_nodes": [".*"],
+    "ac_layout_perf_nodes": [".*"],
+    "ac_layout_perf_nodes_prefill": [".*"],
+    "max_npu_memory_mib": 3950
+}
+```
+
+### 6. Run
+
+```bash
+taskset -c 4-7 build/bin/llama-completion \
+    -m models/Llama-3.2-1B-Instruct__q8_0.gguf \
+    -f date27/data/prompts/llama/prompt-100.txt \
+    -n 100 -t 4 -c 4096 -no-cnv --no-repack --ignore-eos --seed 1
+```
+
+- `taskset -c 4-7 ... -t 4` pins four threads to the Cortex-A76 cores.
+- `-c 4096` is required. Without it the context defaults to the model's training length and
+  the KV cache dominates memory.
+- `--no-repack` is required by the backend.
+- `-n 2` measures prefill, `-n 100` measures decode.
+
+At exit llama.cpp prints the throughput: the `prompt eval time` line is prefill and the
+`eval time` line is decode, both in tokens per second. The first run after start-up includes
+the warm-up in which weights are converted and uploaded to the NPU; this is not part of the
+reported throughput.
+
+### 7. Make a plan for your own setting
+
+Plans depend on the model, the quantization, the phase and the memory budget. To compute new
+ones, profile the MM geometries on the board (Stage 1) and run the solver on any machine
+(Stage 2); both steps, the plan format and the automated measurement harness are described in
+[`date27/README.md`](date27/README.md). Without a board you can still run the solver on the
+shipped Stage-1 data:
+
+```bash
+cd date27 && ./check.sh        # expected: 128/128 plans reproduced
+```
+
+### Troubleshooting
+
+| Symptom | Cause |
+|---|---|
+| `Cannot open JSON file: .../scripts/rknn-config.json` | No plan installed; the backend falls back to its defaults. Copy a plan as in step 5. |
+| Throughput equals CPU-only although a plan is installed | Operator names in the plan do not match this tree, so those MMs stay on the CPU without a warning. Use the plans in `budget3950/`, not `budget3950-solver-output/`. |
+| `requires too much memory ... keeping it on CPU` | The plan exceeds the admission limit; the named operator runs on the CPU and the rest stay on the NPU. |
+| NPU allocation fails on a plan close to the budget | Another process holds part of the NPU's 4 GiB region. Stop it and retry. |
+| Prefill is several times slower than expected | `-c 4096` is missing. |
+
+## Status
+
+The repository was reorganised for release from the tree used for the paper's measurements.
+The host-side pipeline is checked by `date27/check.sh`. Models are not redistributed; convert them
+to GGUF with `convert_hf_to_gguf.py`.
+
+## License
+
+The llama.cpp code and our additions are released under the MIT license (see `LICENSE`).
+The Rockchip runtime fetched by `date27/fetch_rknn_sdk.sh` is subject to Rockchip's own terms.
+
+## Citation
+
+```bibtex
+@inproceedings{ma2027operator,
+  title     = {Optimizing {LLM} Inference on Heterogeneous Edge {SoCs} with Operator-Level Controls},
+  author    = {Ma, Hanzhang and Zheng, Qianjun and Zou, Bohua and Roy, Debayan and Kanav, Sudeep and Sun, Binqi and Wang, Lin and Liu, Yutao},
+  booktitle = {Design, Automation and Test in Europe Conference (DATE)},
+  year      = {2027}
+}
+```

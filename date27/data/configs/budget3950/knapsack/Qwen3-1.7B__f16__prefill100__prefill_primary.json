@@ -1,0 +1,1006 @@
+{
+  "npu_prefill": true,
+  "npu_decode": true,
+  "offload_nodes": [],
+  "_offload_nodes_comment": "kept empty; controlled by loaded_nodes",
+  "loaded_nodes": [],
+  "ac_layout_perf_nodes": [
+    "result_output"
+  ],
+  "prefill_offload_nodes": [
+    "Vcur-0",
+    "Kcur-0",
+    "Vcur-1",
+    "Kcur-1",
+    "Vcur-2",
+    "Kcur-2",
+    "Vcur-3",
+    "Kcur-3",
+    "Vcur-4",
+    "Kcur-4",
+    "Vcur-5",
+    "Kcur-5",
+    "Vcur-6",
+    "Kcur-6",
+    "Vcur-7",
+    "Kcur-7",
+    "Vcur-8",
+    "Kcur-8",
+    "Vcur-9",
+    "Kcur-9",
+    "Vcur-10",
+    "Kcur-10",
+    "Vcur-11",
+    "Kcur-11",
+    "Vcur-12",
+    "Kcur-12",
+    "Vcur-13",
+    "Kcur-13",
+    "Vcur-14",
+    "Kcur-14",
+    "Vcur-15",
+    "Kcur-15",
+    "Vcur-16",
+    "Kcur-16",
+    "Vcur-17",
+    "Kcur-17",
+    "Vcur-18",
+    "Kcur-18",
+    "Vcur-19",
+    "Kcur-19",
+    "Vcur-20",
+    "Kcur-20",
+    "Vcur-21",
+    "Kcur-21",
+    "Vcur-22",
+    "Kcur-22",
+    "Vcur-23",
+    "Kcur-23",
+    "Vcur-24",
+    "Kcur-24",
+    "Vcur-25",
+    "Kcur-25",
+    "Vcur-26",
+    "Kcur-26",
+    "Vcur-27",
+    "Kcur-27",
+    "Qcur-0",
+    "node_27",
+    "Qcur-1",
+    "node_62",
+    "Qcur-2",
+    "node_97",
+    "Qcur-3",
+    "node_132",
+    "Qcur-4",
+    "node_167",
+    "Qcur-5",
+    "node_202",
+    "Qcur-6",
+    "node_237",
+    "Qcur-7",
+    "node_272",
+    "Qcur-8",
+    "node_307",
+    "Qcur-9",
+    "node_342",
+    "Qcur-10",
+    "node_377",
+    "Qcur-11",
+    "node_412",
+    "Qcur-12",
+    "node_447",
+    "Qcur-13",
+    "node_482",
+    "Qcur-14",
+    "node_517",
+    "Qcur-15",
+    "node_552",
+    "Qcur-16",
+    "node_587",
+    "Qcur-17",
+    "node_622",
+    "Qcur-18",
+    "node_657",
+    "Qcur-19",
+    "node_692",
+    "Qcur-20",
+    "node_727",
+    "Qcur-21",
+    "node_762",
+    "Qcur-22",
+    "node_797",
+    "Qcur-23",
+    "node_832",
+    "Qcur-24",
+    "node_867",
+    "Qcur-25",
+    "node_902",
+    "Qcur-26",
+    "node_937",
+    "Qcur-27",
+    "node_973",
+    "ffn_up-0",
+    "ffn_gate-0",
+    "ffn_up-1",
+    "ffn_gate-1",
+    "ffn_up-2",
+    "ffn_gate-2",
+    "ffn_up-3",
+    "ffn_gate-3",
+    "ffn_up-4",
+    "ffn_gate-4",
+    "ffn_up-5",
+    "ffn_gate-5",
+    "ffn_up-6",
+    "ffn_gate-6",
+    "ffn_up-7",
+    "ffn_gate-7",
+    "ffn_up-8",
+    "ffn_gate-8",
+    "ffn_up-9",
+    "ffn_gate-9",
+    "ffn_up-10",
+    "ffn_gate-10",
+    "ffn_up-11",
+    "ffn_gate-11",
+    "ffn_up-12",
+    "ffn_gate-12",
+    "ffn_up-13",
+    "ffn_gate-13",
+    "ffn_up-14",
+    "ffn_gate-14",
+    "ffn_up-15",
+    "ffn_gate-15",
+    "ffn_up-16",
+    "ffn_gate-16",
+    "ffn_up-17",
+    "ffn_gate-17",
+    "ffn_up-18",
+    "ffn_gate-18",
+    "ffn_up-19",
+    "ffn_gate-19",
+    "ffn_up-20",
+    "ffn_gate-20",
+    "ffn_up-21",
+    "ffn_gate-21",
+    "ffn_up-22",
+    "ffn_gate-22",
+    "ffn_up-23",
+    "ffn_gate-23",
+    "ffn_up-24",
+    "ffn_gate-24",
+    "ffn_up-25",
+    "ffn_gate-25",
+    "ffn_up-26",
+    "ffn_gate-26",
+    "ffn_up-27",
+    "ffn_gate-27",
+    "ffn_out-0",
+    "ffn_out-1",
+    "ffn_out-2",
+    "ffn_out-3",
+    "ffn_out-4",
+    "ffn_out-5",
+    "ffn_out-6",
+    "ffn_out-7",
+    "ffn_out-8",
+    "ffn_out-9",
+    "ffn_out-10",
+    "ffn_out-11",
+    "ffn_out-12",
+    "ffn_out-13",
+    "ffn_out-14",
+    "ffn_out-15",
+    "ffn_out-16",
+    "ffn_out-17",
+    "ffn_out-18",
+    "ffn_out-19",
+    "ffn_out-20",
+    "ffn_out-21",
+    "ffn_out-22",
+    "ffn_out-23",
+    "ffn_out-24",
+    "ffn_out-25",
+    "ffn_out-26",
+    "ffn_out-27",
+    "result_output"
+  ],
+  "npu_core_mask": 7,
+  "_npu_core_mask_comment": "7=all3 cores",
+  "op_npu_cores": [
+    {
+      "pattern": "^Vcur\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Vcur\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Kcur\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_62$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_97$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_132$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_167$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_202$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_237$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_272$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_307$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_342$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_377$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_412$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_447$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_482$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_517$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_552$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_587$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_622$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_657$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_692$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_727$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_762$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_797$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_832$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_867$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_902$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_937$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^Qcur\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^node_973$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_up\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_gate\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-0$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-1$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-2$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-3$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-4$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-5$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-6$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-7$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-8$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-9$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-10$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-11$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-12$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-13$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-14$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-15$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-16$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-17$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-18$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-19$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-20$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-21$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-22$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-23$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-24$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-25$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-26$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^ffn_out\\-27$",
+      "core_mask": 7
+    },
+    {
+      "pattern": "^result_output$",
+      "core_mask": 7
+    }
+  ],
+  "omp_threads": 4,
+  "regex": true,
+  "ac_layout_perf_nodes_prefill": [
+    "result_output"
+  ]
+}

@@ -1,6 +1,7 @@
 #include "llama.h"
 
 #include "llama-impl.h"
+#include "../ggml/src/ggml-backend-impl.h" // Adjust the path as needed
 #include "llama-version.h"
 
 #include "llama-chat.h"

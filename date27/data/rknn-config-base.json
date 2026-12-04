@@ -1,0 +1,12 @@
+{
+    "npu_prefill": true,
+    "npu_decode": true,
+    "offload_nodes": [],
+    "loaded_nodes": [],
+    "prefill_offload_nodes": [
+   ],
+    "npu_core_mask": 7,
+    "_npu_core_mask_comment": "Bitmask: bit0=CORE_0 bit1=CORE_1 bit2=CORE_2. Examples: 7=all3, 3=CORE_0+CORE_1, 6=CORE_1+CORE_2",
+    "op_npu_cores": [
+    ]
+}

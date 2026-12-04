@@ -12,6 +12,12 @@
 #include "llama-ext.h"
 #include "llama-sampler.h"
 #include "llama.h"
+#include "../ggml/src/ggml-impl.h"
+#include "../ggml/include/ggml-backend.h"
+
+#ifdef GGML_USE_RKNN
+#include "../ggml/include/ggml-rknn.h"
+#endif
 
 #include <cinttypes>
 #include <cmath>
@@ -1205,6 +1211,10 @@ void llama_context::set_causal_attn(bool value) {
 void llama_context::set_warmup(bool value) {
     LLAMA_LOG_DEBUG("%s: value = %d\n", __func__, value);
 
+#ifdef GGML_USE_RKNN
+    ggml_backend_rknn_set_warmup(value);
+#endif
+
     if (cparams.warmup == value) {
         return;
     }
@@ -1332,6 +1342,10 @@ bool llama_context::set_adapter_cvec(
 }
 
 llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, llm_graph_type gtype, llama_memory_context_i * mctx, ggml_status & ret) {
+#ifdef GGML_USE_RKNN
+    ggml_backend_rknn_set_is_prefill(ubatch.n_tokens > DECODE_MAX_M);
+#endif
+
     if (mctx && !mctx->apply()) {
         LLAMA_LOG_ERROR("%s: failed to apply memory context\n", __func__);
         ret = GGML_STATUS_FAILED;

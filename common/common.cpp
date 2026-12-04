@@ -1511,6 +1511,11 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
     if (params.warmup) {
         COM_TRC("%s", "warming up the model with an empty run - please wait ... (--no-warmup to disable)\n");
 
+        // The RKNN backend keys its warmup-phase behaviour on this flag (offload both phases,
+        // pre-create both AC layouts, freeze the match caches when it ends). The two-phase
+        // warmup rewrite dropped the call the original common.cpp made, leaving the backend
+        // on its cold-start path for the whole run.
+        llama_set_warmup(lctx, true);
         std::vector<llama_token> tmp;
         llama_token bos = llama_vocab_bos(vocab);
         llama_token eos = llama_vocab_eos(vocab);
@@ -1536,9 +1541,39 @@ common_init_result_ptr common_init_from_params(common_params & params, bool mode
             tmp.push_back(decoder_start_token_id);
         }
         if (llama_model_has_decoder(model)) {
-            llama_decode(lctx, llama_batch_get_one(tmp.data(), std::min(tmp.size(), (size_t) params.n_batch)));
+            // Warm up BOTH phases.
+            //
+            // The first call uses several tokens, so backends that dispatch on the
+            // batch size (e.g. the RKNN NPU backend, which treats n_tokens > 1 as
+            // prefill) only materialise their prefill-side resources here. The
+            // decode-side resources — for the RKNN backend, the native-layout copy
+            // of every offloaded weight — would otherwise be built lazily inside
+            // the first *timed* token, which cost ~300 ms for a 297 MiB LM head and
+            // showed up as a per-token penalty spread over the generated sequence.
+            //
+            // The second, single-token call exercises the decode path so that those
+            // resources exist before timing starts. Both calls are cheap relative to
+            // model load, and the KV cache is cleared afterwards either way.
+            // LLAMA_WARMUP_PROMPT=1: warm up with the real prompt (capped at n_batch) so that
+            // every batch-size-dependent resource (NPU matmul contexts, activation buffers,
+            // partitioned weight slices) exists before timing starts. This mirrors
+            // HeteroInfer's offline preparation of static NPU subgraphs for the standard
+            // sequence length. Default (unset): unchanged two-token warm-up.
+            std::vector<llama_token> warm_tokens = tmp;
+            const char * warm_env = getenv("LLAMA_WARMUP_PROMPT");
+            if (warm_env != nullptr && warm_env[0] == '1' && !params.prompt.empty()) {
+                std::vector<llama_token> ptoks = common_tokenize(lctx, params.prompt, true, true);
+                if (!ptoks.empty()) {
+                    warm_tokens = ptoks;
+                    COM_TRC("warmup: using %zu prompt tokens (LLAMA_WARMUP_PROMPT=1)\n", warm_tokens.size());
+                }
+            }
+            llama_decode(lctx, llama_batch_get_one(warm_tokens.data(), std::min(warm_tokens.size(), (size_t) params.n_batch)));
+            llama_memory_clear(llama_get_memory(lctx), true);
+            llama_decode(lctx, llama_batch_get_one(tmp.data(), 1));
         }
         llama_memory_clear(llama_get_memory(lctx), true);
+        llama_set_warmup(lctx, false);
         llama_synchronize(lctx);
         llama_perf_context_reset(lctx);
 

@@ -153,3 +153,12 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+
+# Rockchip RKNN runtime, fetched by date27/fetch_rknn_sdk.sh (not redistributed)
+/ggml/include/rknn_api.h
+/ggml/include/rknn_matmul_api.h
+/ggml/include/rknn_custom_op.h
+/ggml/include/fp16/
+/lib/librknnrt.so
+# active offload plan read by the RKNN backend
+/scripts/rknn-config.json

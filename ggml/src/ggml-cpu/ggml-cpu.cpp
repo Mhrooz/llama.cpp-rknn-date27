@@ -1,3 +1,4 @@
+#include <time.h>   // clock_gettime/CLOCK_MONOTONIC: gcc 13 no longer pulls this in transitively
 #include "ggml-backend.h"
 #include "ggml-backend-impl.h"
 #include "ggml-cpu.h"
@@ -186,6 +187,32 @@ static enum ggml_status ggml_backend_cpu_graph_compute(ggml_backend_t backend, s
     cplan.abort_callback      = cpu_ctx->abort_callback;
     cplan.abort_callback_data = cpu_ctx->abort_callback_data;
     cplan.use_ref             = cpu_ctx->use_ref;
+
+    const char * op_timing_filter = getenv("RKNN_OP_TIMING");
+    if (op_timing_filter) {
+        bool should_time = false;
+        const char * matched_name = nullptr;
+        for (int i = 0; i < cgraph->n_nodes; i++) {
+            struct ggml_tensor * node = cgraph->nodes[i];
+            if (!node || node->op == GGML_OP_NONE) continue;
+            if (!strstr(node->name, op_timing_filter)) continue;
+            if (node->src[1] != nullptr && node->src[1]->ne[1] == 1) {
+                should_time   = true;
+                matched_name  = node->name;
+                break;
+            }
+        }
+        if (should_time) {
+            struct timespec t0, t1;
+            clock_gettime(CLOCK_MONOTONIC, &t0);
+            enum ggml_status ret = ggml_graph_compute(cgraph, &cplan);
+            clock_gettime(CLOCK_MONOTONIC, &t1);
+            long long elapsed_us = (long long)(t1.tv_sec  - t0.tv_sec)  * 1000000LL
+                                 + (long long)(t1.tv_nsec - t0.tv_nsec) / 1000LL;
+            printf("[OP_TIMING][CPU] %s  %lld us  (whole CPU graph)\n", matched_name, elapsed_us);
+            return ret;
+        }
+    }
 
     return ggml_graph_compute(cgraph, &cplan);
 }

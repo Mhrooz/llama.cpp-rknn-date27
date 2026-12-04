@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ggml.h"
+#include "../src/ggml-impl.h"
 #include "ggml-alloc.h"
 
 #ifdef GGML_BACKEND_SHARED
@@ -431,6 +432,87 @@ extern "C" {
     // CPU buffer types are always available
     GGML_API ggml_backend_buffer_t      ggml_backend_cpu_buffer_from_ptr(void * ptr, size_t size);
     GGML_API ggml_backend_buffer_type_t ggml_backend_cpu_buffer_type(void);
+
+    // --- scheduler internals (exposed for the RKNN backend) ---
+    #ifndef GGML_SCHED_MAX_BACKENDS
+    #define GGML_SCHED_MAX_BACKENDS 16
+    #endif
+
+    #ifndef GGML_SCHED_MAX_SPLIT_INPUTS
+    #define GGML_SCHED_MAX_SPLIT_INPUTS 30
+    #endif
+
+    #ifndef GGML_SCHED_MAX_COPIES
+    #define GGML_SCHED_MAX_COPIES 4
+    #endif
+
+    struct ggml_backend_sched_split {
+        int backend_id;
+        int i_start;
+        int i_end;
+        struct ggml_tensor ** inputs;
+        int n_inputs;
+        int inputs_capacity;
+        // graph view of this split
+        struct ggml_cgraph graph;
+    };
+
+    struct ggml_backend_sched {
+        bool is_reset; // true if the scheduler has been reset since the last graph split
+        bool is_alloc;
+
+        int n_backends;
+
+        ggml_backend_t backends[GGML_SCHED_MAX_BACKENDS];
+        ggml_backend_buffer_type_t bufts[GGML_SCHED_MAX_BACKENDS];
+        ggml_gallocr_t galloc;
+
+        // hash map of the nodes in the graph
+        struct ggml_hash_set  hash_set;
+        int                 * hv_tensor_backend_ids; // [hash_set.size]
+        struct ggml_tensor ** hv_tensor_copies;      // [hash_set.size][n_backends][n_copies]
+
+        int * node_backend_ids; // [graph_size]
+        int * leaf_backend_ids; // [graph_size]
+
+        int * prev_node_backend_ids; // [graph_size]
+        int * prev_leaf_backend_ids; // [graph_size]
+
+        // copy of the graph with modified inputs
+        struct ggml_cgraph graph;
+
+        // graph splits
+        struct ggml_backend_sched_split * splits;
+        int n_splits;
+        int splits_capacity;
+
+        // pipeline parallelism support
+        int n_copies;
+        int cur_copy;
+        int next_copy;
+        ggml_backend_event_t events[GGML_SCHED_MAX_BACKENDS][GGML_SCHED_MAX_COPIES];
+        struct ggml_tensor ** graph_inputs;
+        int n_graph_inputs;
+        int graph_inputs_capacity;
+
+        struct ggml_context * ctx;
+
+        ggml_backend_sched_eval_callback callback_eval;
+        void * callback_eval_user_data;
+
+        char * context_buffer;
+        size_t context_buffer_size;
+
+        bool op_offload;
+
+        int debug;
+
+        // used for debugging graph reallocations [GGML_SCHED_DEBUG_REALLOC]
+        // ref: https://github.com/ggml-org/llama.cpp/pull/17617
+        int debug_realloc;
+        int debug_graph_size;
+        int debug_prev_graph_size;
+    };
 
 #ifdef  __cplusplus
 }

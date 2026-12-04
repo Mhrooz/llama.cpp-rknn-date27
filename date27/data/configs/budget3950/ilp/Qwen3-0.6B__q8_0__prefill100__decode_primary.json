@@ -1,0 +1,22 @@
+{
+  "npu_prefill": true,
+  "npu_decode": true,
+  "offload_nodes": [],
+  "_offload_nodes_comment": "kept empty; controlled by loaded_nodes",
+  "loaded_nodes": [
+    "result_output"
+  ],
+  "ac_layout_perf_nodes": [],
+  "prefill_offload_nodes": [],
+  "npu_core_mask": 7,
+  "_npu_core_mask_comment": "7=all3 cores",
+  "op_npu_cores": [
+    {
+      "pattern": "^result_output$",
+      "core_mask": 7
+    }
+  ],
+  "omp_threads": 4,
+  "regex": true,
+  "ac_layout_perf_nodes_prefill": []
+}

@@ -14,6 +14,11 @@
 struct cli_timings {
     double prompt_per_second    = 0.0;
     double predicted_per_second = 0.0;
+    // full-precision fields (RKNN benchmarking): mirror llama_perf_context_print
+    double prompt_ms    = 0.0;
+    int    prompt_n     = 0;
+    double predicted_ms = 0.0;
+    int    predicted_n  = 0;
 };
 
 struct cli_context_impl;

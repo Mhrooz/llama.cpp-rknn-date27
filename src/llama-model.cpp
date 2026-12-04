@@ -2763,6 +2763,10 @@ llama_model_params llama_model_default_params() {
         /*.load_mtp                    =*/ false,
     };
 
+#ifdef GGML_USE_RKNN
+    printf("RKNN support is enabled\n");
+#endif
+
     return result;
 }
 

@@ -376,6 +376,10 @@ bool cli_context::generate_completion(generated_content & content_out, cli_timin
             const auto & t = chunk.at("timings");
             timings.prompt_per_second    = t.value("prompt_per_second",    0.0);
             timings.predicted_per_second = t.value("predicted_per_second", 0.0);
+            timings.prompt_ms            = t.value("prompt_ms",            0.0);
+            timings.prompt_n             = t.value("prompt_n",             0);
+            timings.predicted_ms         = t.value("predicted_ms",         0.0);
+            timings.predicted_n          = t.value("predicted_n",          0);
         }
         if (!chunk.contains("choices") || !chunk.at("choices").is_array() || chunk.at("choices").empty()) {
             return;
@@ -653,6 +657,22 @@ int cli_context::run() {
                 timings.prompt_per_second,
                 timings.predicted_per_second
             ));
+            // RKNN benchmarking: emit the legacy llama_perf_context_print lines at full precision
+            if (timings.prompt_n > 0) {
+                fprintf(stderr, "llama_perf_context_print: prompt eval time = %10.2f ms / %5d tokens (%8.2f ms per token, %8.2f tokens per second)\n",
+                        timings.prompt_ms, timings.prompt_n,
+                        timings.prompt_ms / timings.prompt_n, 1e3 * timings.prompt_n / timings.prompt_ms);
+            }
+            // legacy n_eval semantics: the first generated token is free (from the last prompt batch),
+            // so decode steps = predicted_n - 1  (matches server n_gen_steps() and the old "99 runs" for -n 100)
+            if (timings.predicted_n > 1) {
+                const int n_steps = timings.predicted_n - 1;
+                fprintf(stderr, "llama_perf_context_print:        eval time = %10.2f ms / %5d runs   (%8.2f ms per token, %8.2f tokens per second)\n",
+                        timings.predicted_ms, n_steps,
+                        timings.predicted_ms / n_steps, 1e3 * n_steps / timings.predicted_ms);
+            }
+            fprintf(stderr, "llama_perf_context_print:       total time = %10.2f ms / %5d tokens\n",
+                    timings.prompt_ms + timings.predicted_ms, timings.prompt_n + (timings.predicted_n > 0 ? timings.predicted_n - 1 : 0));
         }
 
         if (params.single_turn) {
